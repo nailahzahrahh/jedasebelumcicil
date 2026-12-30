@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Cicilan #JedaSebelumCicil</title>
+<meta name="description" content="Kalkulator cicilan sederhana untuk mahasiswa: hitung total yang dibayar sebelum memakai paylater. Kampanye #JedaSebelumCicil.">
+<meta name="theme-color" content="#0d2a65">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect width=%27100%27 height=%27100%27 rx=%2722%27 fill=%27%230d2a65%27/%3E%3Ctext x=%2750%27 y=%2766%27 font-size=%2760%27 text-anchor=%27middle%27 fill=%27%23ffce00%27 font-family=%27Arial%27 font-weight=%27bold%27%3ERp%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#eef4fc; --card:#ffffff; --ink:#0d1b3d; --muted:#56637f; --line:#cfd9ea;
+  --brand:#1e88e5; --navy:#0d2a65; --yel:#ffce00; --warn:#b00020; --ok:#157a3e;
+  --soft:#e8f1fb; --field:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b1226; --card:#141d38; --ink:#eaf0ff; --muted:#a3b0d0; --line:#2a3a66;
+    --brand:#5aa9f5; --navy:#0a1a44; --yel:#ffd633; --warn:#ff8a9b; --ok:#5fd68d;
+    --soft:#1b2748; --field:#0f1730;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b1226; --card:#141d38; --ink:#eaf0ff; --muted:#a3b0d0; --line:#2a3a66;
+  --brand:#5aa9f5; --navy:#0a1a44; --yel:#ffd633; --warn:#ff8a9b; --ok:#5fd68d;
+  --soft:#1b2748; --field:#0f1730;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45}
+.wrap{max-width:520px;margin:0 auto;padding:16px}
+header{background:var(--navy);color:#fff;border-radius:20px;padding:18px 18px 16px;text-align:center}
+header .tag{color:var(--yel);font-weight:700;font-size:15px;letter-spacing:.02em}
+header h1{margin:6px 0 4px;font-size:22px;line-height:1.2}
+header p{margin:0;font-size:14px;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+h2{font-size:15px;margin:0 0 10px;color:var(--brand)}
+label{display:block;font-weight:600;font-size:14px;margin:12px 0 4px}
+.hint{font-weight:400;color:var(--muted);font-size:12px}
+.field{display:flex;align-items:center;background:var(--field);border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.field:focus-within{border-color:var(--brand)}
+.field span{padding:0 10px 0 12px;color:var(--muted);font-weight:600;font-size:14px}
+.field input{flex:1;min-width:0;border:0;background:transparent;color:var(--ink);font:inherit;font-size:17px;font-weight:600;padding:11px 12px 11px 0;outline:none}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btns{display:flex;gap:10px;margin-top:14px}
+button{font:inherit;font-weight:600;font-size:14px;border-radius:999px;padding:10px 16px;border:2px solid var(--brand);cursor:pointer;min-height:44px}
+.b1{background:var(--brand);color:#fff;flex:1}.b2{background:transparent;color:var(--brand)}
+.res{display:none}.res.on{display:block}
+.big{background:var(--soft);border-radius:14px;padding:14px;text-align:center;margin-bottom:10px}
+.big small{color:var(--muted);font-size:13px}
+.big strong{display:block;font-size:28px;color:var(--navy);margin-top:2px}
+:root[data-theme="dark"] .big strong{color:var(--yel)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .big strong{color:var(--yel)}}
+dl{margin:0}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.kv:last-child{border-bottom:0}.kv b{text-align:right}
+.say{border-radius:14px;padding:12px 14px;margin-top:10px;font-weight:600;font-size:14px;border:2px solid var(--line);background:var(--soft)}
+.say.bad{border-color:var(--warn);color:var(--warn)}.say.ok{border-color:var(--ok);color:var(--ok)}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:6px 0}
+ol{margin:0;padding-left:20px;font-size:14px}ol li{margin:6px 0;font-weight:600}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:16px 4px 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="tag">#JedaSebelumCicil</div>
+    <h1>Kalkulator Cicilan</h1>
+    <p>Cicilan itu utang, bukan diskon. Hitung total sebelum menekan tombol cicil.</p>
+  </header>
+
+  <section class="card" aria-labelledby="h-in">
+    <h2 id="h-in">1. Masukkan angka dari aplikasi</h2>
+    <label for="harga">Harga barang</label>
+    <div class="field"><span>Rp</span><input id="harga" inputmode="numeric" autocomplete="off" placeholder="mis. 1.500.000"></div>
+    <label for="cicil">Cicilan per bulan</label>
+    <div class="field"><span>Rp</span><input id="cicil" inputmode="numeric" autocomplete="off" placeholder="mis. 287.500"></div>
+    <div class="row">
+      <div><label for="bulan">Jumlah bulan</label>
+        <div class="field"><input id="bulan" inputmode="numeric" autocomplete="off" placeholder="mis. 6" style="padding-left:12px"></div></div>
+      <div><label for="saku">Uang saku/bulan <span class="hint">(opsional)</span></label>
+        <div class="field"><span>Rp</span><input id="saku" inputmode="numeric" autocomplete="off" placeholder="mis. 1.500.000"></div></div>
+    </div>
+    <div class="btns"><button class="b1" id="contoh" type="button">Isi contoh</button><button class="b2" id="reset" type="button">Hapus</button></div>
+  </section>
+
+  <section class="card" aria-live="polite">
+    <h2>2. Hasil</h2>
+    <p class="empty" id="kosong">Isi harga, cicilan per bulan, dan jumlah bulan untuk melihat total.</p>
+    <div class="res" id="res">
+      <div class="big"><small>Total yang dibayar sampai lunas</small><strong id="total">-</strong></div>
+      <dl>
+        <div class="kv"><dt>Selisih dari harga barang</dt><dd style="margin:0"><b id="selisih">-</b></dd></div>
+        <div class="kv"><dt>Biaya tambahan</dt><dd style="margin:0"><b id="persen">-</b></dd></div>
+        <div class="kv" id="rowSaku"><dt>Porsi cicilan dari uang saku</dt><dd style="margin:0"><b id="porsi">-</b></dd></div>
+      </dl>
+      <div class="say" id="saran"></div>
+      <div class="say" id="catatan" style="display:none"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. Tiga pertanyaan sebelum checkout</h2>
+    <ol><li>Butuh atau pengin?</li><li>Cukup dari uang saku bulan depan?</li><li>Berapa total akhirnya? (lihat hasil di atas)</li></ol>
+  </section>
+
+  <footer>Biaya layanan dan denda tiap aplikasi bisa berbeda; isi sesuai angka di aplikasi Anda. Ambang saran (biaya tambahan 10% dan cicilan 30% uang saku) adalah patokan kampanye, bukan standar OJK. Alat bantu menimbang, bukan nasihat keuangan. Halaman ini hanya menghitung jumlah kunjungan; angka yang Anda isi tidak disimpan.</footer>
+</div>
+
+<script>
+(function(){
+  var ids=["harga","cicil","bulan","saku"], el={};
+  ids.forEach(function(i){el[i]=document.getElementById(i);});
+  var fmt=new Intl.NumberFormat("id-ID");
+  function num(s){var d=String(s||"").replace(/\D/g,"");return d?parseInt(d,10):0;}
+  function rp(n){return "Rp"+fmt.format(Math.round(n));}
+  function pct(x){return (Math.round(x*1000)/10).toString().replace(".",",")+"%";}
+  function sep(e){var n=num(e.value);e.value=n?fmt.format(n):"";}
+  function hitung(){
+    var h=num(el.harga.value),c=num(el.cicil.value),b=num(el.bulan.value),s=num(el.saku.value);
+    var res=document.getElementById("res"),kosong=document.getElementById("kosong");
+    if(!(h>0&&c>0&&b>0)){res.classList.remove("on");kosong.style.display="";return;}
+    kosong.style.display="none";res.classList.add("on");
+    var total=c*b,sel=total-h,p=sel/h;
+    document.getElementById("total").textContent=rp(total);
+    document.getElementById("selisih").textContent=(sel<0?"-":"")+rp(Math.abs(sel));
+    document.getElementById("persen").textContent=pct(p);
+    var rs=document.getElementById("rowSaku"),cat=document.getElementById("catatan");
+    var sa=document.getElementById("saran");
+    if(sel<=0){sa.textContent="Tidak ada biaya tambahan yang terlihat. Tetap cek denda dan syarat.";sa.className="say ok";}
+    else if(p>0.10){sa.textContent="Biaya tambahan tinggi ("+pct(p)+"). Tunggu 24 jam sebelum mencicil.";sa.className="say bad";}
+    else{sa.textContent="Ada biaya tambahan ("+pct(p)+"). Tunggu 24 jam, lalu putuskan.";sa.className="say";}
+    if(s>0){
+      var por=c/s;rs.style.display="";document.getElementById("porsi").textContent=pct(por);
+      cat.style.display="";
+      if(por>0.30){cat.textContent="Cicilan lebih dari 30% uang saku. Berisiko.";cat.className="say bad";}
+      else{cat.textContent="Porsi cicilan masih di bawah 30% uang saku.";cat.className="say ok";}
+    }else{rs.style.display="none";cat.style.display="none";}
+  }
+  ids.forEach(function(i){el[i].addEventListener("input",function(){sep(el[i]);hitung();});});
+  document.getElementById("contoh").addEventListener("click",function(){
+    el.harga.value="1.500.000";el.cicil.value="287.500";el.bulan.value="6";el.saku.value="1.500.000";hitung();});
+  document.getElementById("reset").addEventListener("click",function(){ids.forEach(function(i){el[i].value="";});hitung();});
+  hitung();
+})();
+</script>
+<!-- PENGHITUNG KUNJUNGAN (GoatCounter) -->
+<!-- Langkah: 1) buat akun di goatcounter.com, 2) ganti KODEANDA di bawah dengan kode situs Anda,
+     3) hapus tanda "<!--" di awal dan "-->" di akhir baris script agar aktif. -->
+<!-- <script data-goatcounter="https://KODEANDA.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script> -->
+</body>
+</html>
